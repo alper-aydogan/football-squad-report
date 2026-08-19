@@ -24,6 +24,24 @@ Uygulama Wikipedia'dan Fenerbahce kadro tablosunu okur, kadro verisini analiz ed
 - ExcelJS
 - dotenv
 
+## Ekran Görüntüleri
+
+### Ana Sayfa
+
+![Ana Sayfa](public/images/home-page.png)
+
+### Rapor Sonucu
+
+![Rapor Sonucu](public/images/result-page.png)
+
+### PDF Raporu
+
+![PDF Raporu](public/images/pdf-report.png)
+
+### Excel Raporu
+
+![Excel Raporu](public/images/excel-report.png)
+
 ## Kurulum
 
 ```bash
