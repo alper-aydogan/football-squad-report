@@ -96,7 +96,3 @@ public/
 ├── css/
 └── reports/
 ```
-
-## Not
-
-Oluşturulan PDF ve Excel dosyaları `public/reports` altında tutulur ve GitHub'a yüklenmez.
