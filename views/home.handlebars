@@ -1,0 +1,32 @@
+<section class="hero">
+  <div>
+    <p class="eyebrow">TypeScript Report Generator</p>
+    <h1>Futbol kadro raporu oluştur</h1>
+    <p class="description">
+      Wikipedia ve Wikidata verileriyle kadro bilgisini al, isolated-vm içinde analiz et,
+      PDF ve Excel raporu üret.
+    </p>
+  </div>
+
+  <form class="panel" action="/generate-report" method="POST">
+    <label for="teamName">Takım adı</label>
+    <input
+      type="text"
+      id="teamName"
+      name="teamName"
+      value="Fenerbahçe"
+      required
+    >
+
+    <label for="wikiPageTitle">Wikipedia sayfa başlığı</label>
+    <input
+      type="text"
+      id="wikiPageTitle"
+      name="wikiPageTitle"
+      value="Fenerbahçe_S.K._(football)"
+      required
+    >
+
+    <button type="submit">Rapor Oluştur</button>
+  </form>
+</section>

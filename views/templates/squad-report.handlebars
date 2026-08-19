@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <title>{{teamName}} Kadro Raporu</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      padding: 40px;
+      color: #111827;
+    }
+
+    h1 {
+      font-size: 32px;
+      margin-bottom: 8px;
+    }
+
+    .meta {
+      color: #6b7280;
+      margin-bottom: 24px;
+    }
+
+    .stats {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+      margin-bottom: 24px;
+    }
+
+    .card {
+      border: 1px solid #e5e7eb;
+      border-radius: 8px;
+      padding: 16px;
+    }
+
+    .card-title {
+      color: #6b7280;
+      font-size: 12px;
+      font-weight: 700;
+      text-transform: uppercase;
+    }
+
+    .card-value {
+      display: block;
+      font-size: 28px;
+      font-weight: 700;
+      margin-top: 8px;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 12px;
+      margin-bottom: 24px;
+    }
+
+    th,
+    td {
+      border: 1px solid #e5e7eb;
+      padding: 8px;
+      text-align: left;
+    }
+
+    th {
+      background: #f3f4f6;
+    }
+  </style>
+</head>
+<body>
+  <h1>{{teamName}} Kadro Raporu</h1>
+  <p class="meta">Oluşturulma zamanı: {{generatedAt}}</p>
+
+  <section class="stats">
+    <div class="card">
+      <span class="card-title">Toplam Oyuncu</span>
+      <span class="card-value">{{totalPlayers}}</span>
+    </div>
+
+    <div class="card">
+      <span class="card-title">Yerli Oyuncu</span>
+      <span class="card-value">{{localPlayers}}</span>
+    </div>
+
+    <div class="card">
+      <span class="card-title">Yabancı Oyuncu</span>
+      <span class="card-value">{{foreignPlayers}}</span>
+    </div>
+  </section>
+
+  <h2>Pozisyon Dağılımı</h2>
+  <table>
+    <thead>
+      <tr>
+        <th>Pozisyon</th>
+        <th>Oyuncu Sayısı</th>
+      </tr>
+    </thead>
+    <tbody>
+      {{#each positionSummary}}
+        <tr>
+          <td>{{this.position}}</td>
+          <td>{{this.count}}</td>
+        </tr>
+      {{/each}}
+    </tbody>
+  </table>
+
+  <h2>Uyruk Dağılımı</h2>
+  <table>
+    <thead>
+      <tr>
+        <th>Uyruk</th>
+        <th>Oyuncu Sayısı</th>
+      </tr>
+    </thead>
+    <tbody>
+      {{#each nationalitySummary}}
+        <tr>
+          <td>{{this.nationality}}</td>
+          <td>{{this.count}}</td>
+        </tr>
+      {{/each}}
+    </tbody>
+  </table>
+
+  <h2>Oyuncu Listesi</h2>
+  <table>
+    <thead>
+      <tr>
+        <th>No</th>
+        <th>Oyuncu</th>
+        <th>Pozisyon</th>
+        <th>Uyruk</th>
+      </tr>
+    </thead>
+    <tbody>
+      {{#each players}}
+        <tr>
+          <td>{{this.number}}</td>
+          <td>{{this.name}}</td>
+          <td>{{this.position}}</td>
+          <td>{{this.nationality}}</td>
+        </tr>
+      {{/each}}
+    </tbody>
+  </table>
+</body>
+</html>
